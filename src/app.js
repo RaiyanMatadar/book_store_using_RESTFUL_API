@@ -4,7 +4,7 @@ const bookModel = require("./models/bookModel");
 
 app.use(express.json());
 
-app.post("/createBook", async (req, res) => {
+app.post("/bookStore", async (req, res) => {
   const { title, author, publishYear, price, description } = req.body;
 
   bookModel.create({
@@ -20,13 +20,13 @@ app.post("/createBook", async (req, res) => {
   });
 });
 
-app.get("/getBooks", async (req, res) => {
+app.get("/bookStore", async (req, res) => {
   const result = await bookModel.find();
 
   res.status(200).json(result);
 });
 
-app.patch("/updateBook/:id", async (req, res) => {
+app.patch("/bookStore/:id", async (req, res) => {
   const id = await req.params.id;
 
   const { title, author, publishYear, price, description } = await req.body;
@@ -49,7 +49,7 @@ app.patch("/updateBook/:id", async (req, res) => {
   });
 });
 
-app.delete("/removeBook/:id", async (req, res) => {
+app.delete("/bookStore/:id", async (req, res) => {
   const id = await req.params.id;
 
   await bookModel.deleteOne({ _id: id });
